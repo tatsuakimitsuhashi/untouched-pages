@@ -1,0 +1,17 @@
+{
+  "name": "untouched-pages",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Did your rewrite do anything? Compare rewritten pages with the pages you did not touch, using two Search Console exports.",
+  "type": "module",
+  "bin": { "untouched-pages": "src/cli.js" },
+  "exports": "./src/judge.js",
+  "files": ["src", "examples", "README.md", "README.ja.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "example": "node src/cli.js --before examples/before.csv --after examples/after.csv --touched examples/touched.txt --exclude examples/exclude.txt"
+  },
+  "author": "Tatsuaki Mitsuhashi",
+  "license": "MIT"
+}

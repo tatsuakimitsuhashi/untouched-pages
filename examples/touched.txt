@@ -1,0 +1,6 @@
+# Rewritten pages, one per line (made-up data)
+https://example.com/rewritten-winner/
+https://example.com/rewritten-just-drift/
+https://example.com/rewritten-loser/
+https://example.com/rewritten-tiny/
+https://example.com/rewritten-new/
