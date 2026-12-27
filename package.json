@@ -12,6 +12,6 @@
     "test": "node --test",
     "example": "node src/cli.js --before examples/before.csv --after examples/after.csv --touched examples/touched.txt --exclude examples/exclude.txt"
   },
-  "author": "Tatsuaki Mitsuhashi",
+  "author": { "name": "Tatsuaki Mitsuhashi", "url": "https://tatsuakimitsuhashi.com/" },
   "license": "MIT"
 }

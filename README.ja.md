@@ -98,4 +98,4 @@ npm test
 
 MIT
 
-作者: 三橋竜彰（Tatsuaki Mitsuhashi）
+作者: [三橋竜彰（Tatsuaki Mitsuhashi）](https://tatsuakimitsuhashi.com/)

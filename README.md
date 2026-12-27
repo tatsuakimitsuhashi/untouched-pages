@@ -92,4 +92,4 @@ npm test
 
 MIT
 
-Made by Tatsuaki Mitsuhashi (三橋竜彰).
+Made by [Tatsuaki Mitsuhashi (三橋竜彰)](https://tatsuakimitsuhashi.com/).
