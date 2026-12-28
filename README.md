@@ -15,6 +15,23 @@ No dependencies, no account, no network. Your files stay on your machine. Needs 
 
 Average position drifts by itself. If a site is rising, almost every rewrite looks like a win when you compare only before and after. The pages you left alone went through the same weeks and the same search updates, so they show what would probably have happened anyway.
 
+## Can't I just ask an AI?
+
+For a one-off check of a few pages, giving the CSVs to an AI is often enough. The trick is to ask it to compare the pages you rewrote with the pages you did not.
+
+We tried this with the exports of one site and five rewritten pages (December 2026, Claude Opus 5.6, five fresh conversations).
+
+- For the overall comparison, all five gave the same answer, and the main numbers were right.
+- Page by page, "better" or "worse" differed from this tool on four of the five pages. On one of those four, the tool said "cannot tell". The AI mostly went by the position before and after, while this tool goes by where a page falls among the untouched pages. That does not make either of them wrong.
+
+This tool is a better fit when you want to:
+
+- keep comparing by the same rule, every month or across several sites
+- take the result as `--json` and use it in your own script or scheduled job
+- keep your CSVs away from an AI
+
+It does not export the CSVs or run on a schedule by itself.
+
 ## Try it
 
 Download this repository (Code > Download ZIP) or clone it, open a terminal in its folder, and run:
@@ -50,6 +67,30 @@ node src/cli.js --before before/Pages.csv --after after/Pages.csv --touched touc
 ```
 
 If other pages changed in the same weeks (a new template, a redirect, another rewrite), list them with `--exclude`. They are then neither judged nor compared with. Add `--json` for output that other programs can read.
+
+### Use it in your own script
+
+The files do not have to come from the export button. Any CSV with the columns `page`, `impressions` and `position` works, and extra columns are fine. Use one row per page: if a page appears twice, the tool stops with an error.
+
+This turns the `rows` of a Search Console API response into such a CSV:
+
+```js
+// rows: searchAnalytics.query, dimensions: ["page"]
+const csv = [
+  "page,impressions,position",
+  ...rows.map((r) => `"${r.keys[0]}",${r.impressions},${r.position}`),
+].join("\n");
+```
+
+Save the first period as `before.csv` and the second as `after.csv`, then run:
+
+```sh
+node src/cli.js --before before.csv --after after.csv --touched touched.txt --json > result.json
+```
+
+The API returns up to 1,000 rows unless you raise `rowLimit` (25,000 at most). With 1,000 rows or more, the tool warns that exports stop at 1,000. You can ignore that if you fetched every row from the API.
+
+We tested these steps with made-up data in the shape of an API response, not against the live API.
 
 ## How a page is judged
 

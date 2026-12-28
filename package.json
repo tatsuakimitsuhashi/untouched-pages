@@ -2,7 +2,7 @@
   "name": "untouched-pages",
   "version": "0.0.0",
   "private": true,
-  "description": "Did your rewrite do anything? Compare rewritten pages with the pages you did not touch, using two Search Console exports.",
+  "description": "Compare rewritten pages with the pages you did not touch, using the same rule every time. Two Search Console exports in, a table or JSON out.",
   "type": "module",
   "bin": { "untouched-pages": "src/cli.js" },
   "exports": "./src/judge.js",
